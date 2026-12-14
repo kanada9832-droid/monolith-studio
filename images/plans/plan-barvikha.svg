@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Архитектурная планировка: Дом в Барвихе, 420 м²">
+  <rect width="1200" height="750" fill="#FAF9F6"/>
+  <rect x="44" y="44" width="1112" height="662" fill="none" stroke="#141413" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Terrace zone -->
+  <rect x="110" y="96" width="670" height="104" fill="#EFECE3"/>
+  <g stroke="#141413" stroke-opacity="0.14" stroke-width="1">
+    <line x1="110" y1="116" x2="780" y2="116"/><line x1="110" y1="136" x2="780" y2="136"/>
+    <line x1="110" y1="156" x2="780" y2="156"/><line x1="110" y1="176" x2="780" y2="176"/>
+  </g>
+
+  <!-- Interior zones -->
+  <rect x="110" y="200" width="410" height="240" fill="#F5F4F0"/>
+  <rect x="520" y="200" width="260" height="240" fill="#F2F0E9"/>
+  <rect x="780" y="130" width="310" height="230" fill="#EFECE3"/>
+  <rect x="110" y="440" width="270" height="160" fill="#ECEAE3"/>
+  <rect x="380" y="440" width="260" height="160" fill="#F5F4F0"/>
+  <rect x="640" y="440" width="140" height="160" fill="#EFECE3"/>
+  <rect x="780" y="360" width="310" height="240" fill="#F2F0E9"/>
+
+  <!-- Furniture & architectural elements -->
+  <g fill="none" stroke="#141413" stroke-opacity="0.38" stroke-width="1.2">
+    <!-- Fireplace monolith between living and dining -->
+    <rect x="506" y="258" width="28" height="118" fill="#141413" fill-opacity="0.85" stroke="none"/>
+    <!-- Living room sofa group -->
+    <rect x="165" y="255" width="245" height="60"/>
+    <rect x="200" y="340" width="155" height="58" fill="#E6E3DA"/>
+    <rect x="385" y="345" width="54" height="54"/>
+    <!-- Dining table -->
+    <rect x="572" y="256" width="156" height="68"/>
+    <circle cx="595" cy="242" r="10"/><circle cx="650" cy="242" r="10"/><circle cx="705" cy="242" r="10"/>
+    <circle cx="595" cy="338" r="10"/><circle cx="650" cy="338" r="10"/><circle cx="705" cy="338" r="10"/>
+    <!-- Outdoor lounge on terrace -->
+    <rect x="170" y="128" width="160" height="44"/>
+    <rect x="550" y="128" width="140" height="44"/>
+    <!-- Master suite on right wing -->
+    <rect x="855" y="176" width="150" height="128"/>
+    <rect x="866" y="186" width="58" height="30"/><rect x="936" y="186" width="58" height="30"/>
+    <!-- Spa & Pool wellness zone -->
+    <rect x="815" y="418" width="240" height="145" fill="#E6E3DA"/>
+    <rect x="830" y="433" width="210" height="115"/>
+    <!-- Kitchen block -->
+    <rect x="132" y="466" width="222" height="42"/>
+    <rect x="162" y="532" width="162" height="38" fill="#E6E3DA"/>
+    <!-- Entrance hall & stairs -->
+    <rect x="425" y="485" width="170" height="56"/>
+    <line x1="445" y1="485" x2="445" y2="541"/><line x1="465" y1="485" x2="465" y2="541"/>
+    <line x1="485" y1="485" x2="485" y2="541"/><line x1="505" y1="485" x2="505" y2="541"/>
+    <line x1="525" y1="485" x2="525" y2="541"/><line x1="545" y1="485" x2="545" y2="541"/>
+    <line x1="565" y1="485" x2="565" y2="541"/>
+  </g>
+
+  <!-- Main perimeter walls -->
+  <g fill="none" stroke="#141413" stroke-width="6" stroke-linecap="square">
+    <line x1="110" y1="200" x2="170" y2="200"/>
+    <line x1="720" y1="200" x2="780" y2="200"/>
+    <line x1="780" y1="200" x2="780" y2="130"/>
+    <line x1="780" y1="130" x2="1090" y2="130"/>
+    <line x1="1090" y1="130" x2="1090" y2="600"/>
+    <line x1="110" y1="600" x2="465" y2="600"/>
+    <line x1="545" y1="600" x2="1090" y2="600"/>
+    <line x1="110" y1="200" x2="110" y2="600"/>
+  </g>
+
+  <!-- Panoramic forest glazing -->
+  <g stroke="#141413" stroke-width="1.6">
+    <line x1="170" y1="198" x2="720" y2="198"/>
+    <line x1="170" y1="202" x2="720" y2="202"/>
+  </g>
+
+  <!-- Internal partitions -->
+  <g fill="none" stroke="#141413" stroke-width="2.5">
+    <line x1="110" y1="440" x2="340" y2="440"/>
+    <line x1="380" y1="440" x2="380" y2="600"/>
+    <line x1="640" y1="440" x2="640" y2="600"/>
+    <line x1="780" y1="200" x2="780" y2="310"/>
+    <line x1="780" y1="360" x2="1090" y2="360"/>
+    <line x1="780" y1="360" x2="780" y2="600"/>
+  </g>
+
+  <!-- Room labels -->
+  <g font-family="Manrope, system-ui, sans-serif" fill="#141413">
+    <text x="360" y="146" font-size="14" font-weight="600">Лесная терраса</text>
+    <text x="360" y="164" font-size="12" fill="#575653">68 м²</text>
+
+    <text x="138" y="234" font-size="14" font-weight="600">Каминная гостиная</text>
+    <text x="138" y="252" font-size="12" fill="#575653">96 м²</text>
+
+    <text x="556" y="234" font-size="14" font-weight="600">Столовая</text>
+    <text x="556" y="252" font-size="12" fill="#575653">52 м²</text>
+
+    <text x="804" y="162" font-size="14" font-weight="600">Мастер-блок</text>
+    <text x="804" y="180" font-size="12" fill="#575653">58 м²</text>
+
+    <text x="138" y="468" font-size="14" font-weight="600">Кухня-остров</text>
+    <text x="138" y="486" font-size="12" fill="#575653">38 м²</text>
+
+    <text x="404" y="468" font-size="14" font-weight="600">Входной атриум</text>
+    <text x="404" y="486" font-size="12" fill="#575653">42 м²</text>
+
+    <text x="656" y="468" font-size="14" font-weight="600">Техблок</text>
+    <text x="656" y="486" font-size="12" fill="#575653">18 м²</text>
+
+    <text x="804" y="394" font-size="14" font-weight="600">Спа и лаунж-зона</text>
+    <text x="804" y="412" font-size="12" fill="#575653">48 м²</text>
+  </g>
+
+  <line x1="80" y1="644" x2="1120" y2="644" stroke="#141413" stroke-opacity="0.16" stroke-width="1"/>
+  <g font-family="Manrope, system-ui, sans-serif" fill="#141413">
+    <text x="80" y="676" font-size="14" font-weight="600">ДОМ В БАРВИХЕ · ПЛАН ПЕРВОГО ЭТАЖА И ТЕРРАСЫ</text>
+    <text x="80" y="694" font-size="12" fill="#6E6D6A">Общая площадь резиденции: 420 м² (2 уровня) · Высота потолков: 4,2 м · Масштаб 1:150</text>
+  </g>
+
+  <g stroke="#141413" stroke-width="1.2" font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#575653">
+    <line x1="860" y1="680" x2="1010" y2="680"/>
+    <line x1="860" y1="674" x2="860" y2="686"/><line x1="935" y1="676" x2="935" y2="684"/><line x1="1010" y1="674" x2="1010" y2="686"/>
+    <text x="856" y="668" stroke="none">0</text><text x="928" y="668" stroke="none">5 м</text><text x="998" y="668" stroke="none">10 м</text>
+  </g>
+  <g transform="translate(1092, 676)" stroke="#141413" fill="none" stroke-width="1.2">
+    <circle cx="0" cy="0" r="16" stroke-opacity="0.35"/>
+    <polygon points="0,-12 4,4 0,0 -4,4" fill="#141413"/>
+    <text x="-4" y="-20" font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#141413" stroke="none">С</text>
+  </g>
+</svg>
