@@ -1,14 +1,19 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import { PORTFOLIO_PROJECTS, type ProjectItem } from '../data/monolithData'
+import { trackGoal } from '../services/analytics'
+import { resolveAssetUrl, type ProjectItem } from '../types/cms'
 
 interface PortfolioSectionProps {
+  projects: ProjectItem[]
   onSelectProject: (project: ProjectItem) => void
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
+export function PortfolioSection({
+  projects,
+  onSelectProject,
+}: PortfolioSectionProps) {
   return (
     <section
       id="portfolio"
@@ -27,57 +32,71 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
             Избранные проекты
           </h2>
           <p className="type-body max-w-[44ch] text-[var(--color-muted)]">
-            Реализованные частные и общественные объекты. Нажмите на проект, чтобы увидеть архитектуру, материалы и задачу.
+            Реализованные частные и общественные объекты. Нажмите на проект, чтобы открыть галерею интерьеров, планировку и материалы.
           </p>
         </motion.div>
 
         <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:mt-16 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-20">
-          {PORTFOLIO_PROJECTS.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.16 }}
-              transition={{ duration: 0.76, delay: (index % 2) * 0.09, ease: EASE }}
-              className={`${project.colSpanClass} ${project.offsetClass ?? ''}`}
-            >
-              <button
-                type="button"
-                onClick={() => onSelectProject(project)}
-                aria-label={`Открыть проект ${project.title}, ${project.area} м², ${project.location}, ${project.year}`}
-                className="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus)]"
-              >
-                <div
-                  className={`${project.aspectClass} w-full overflow-hidden bg-[var(--color-surface)]`}
-                >
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
-                  />
-                </div>
+          {projects.map((project, index) => {
+            const galleryCount = project.gallery?.length || 1
+            const hasPlan = Boolean(project.floorPlan?.url)
+            const mediaNote = hasPlan
+              ? `${galleryCount} ракурса и планировка`
+              : `${galleryCount} ракурса`
 
-                <div className="mt-5 flex items-start justify-between gap-4 border-t border-[var(--color-border)] pt-4">
-                  <div>
-                    <h3 className="type-body font-medium text-[var(--color-ink)] transition-opacity duration-200 group-hover:opacity-75">
-                      {project.title}
-                    </h3>
-                    <p className="type-sm mt-1 tabular-nums text-[var(--color-muted)]">
-                      {project.area} м² · {project.location} · {project.year}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-ink)] transition-[background-color,color,transform] duration-200 group-hover:bg-[var(--color-ink)] group-hover:text-[var(--color-on-dark)]"
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.16 }}
+                transition={{ duration: 0.76, delay: (index % 2) * 0.09, ease: EASE }}
+                className={`${project.colSpanClass || 'lg:col-span-6'} ${project.offsetClass ?? ''}`}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackGoal('project_open', {
+                      project_id: project.id,
+                      project_title: project.title,
+                    })
+                    onSelectProject(project)
+                  }}
+                  aria-label={`Открыть проект ${project.title}, ${project.area} м², ${project.location}, ${project.year}`}
+                  className="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-focus)]"
+                >
+                  <div
+                    className={`${project.aspectClass || 'aspect-[16/10]'} w-full overflow-hidden bg-[var(--color-surface)]`}
                   >
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-              </button>
-            </motion.article>
-          ))}
+                    <img
+                      src={resolveAssetUrl(project.image)}
+                      alt={project.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
+                    />
+                  </div>
+
+                  <div className="mt-5 flex items-start justify-between gap-4 border-t border-[var(--color-border)] pt-4">
+                    <div>
+                      <h3 className="type-body font-medium text-[var(--color-ink)] transition-opacity duration-200 group-hover:opacity-75">
+                        {project.title}
+                      </h3>
+                      <p className="type-sm mt-1 tabular-nums text-[var(--color-muted)]">
+                        {project.area} м² · {project.location} · {project.year} · {mediaNote}
+                      </p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-ink)] transition-[background-color,color,transform] duration-200 group-hover:bg-[var(--color-ink)] group-hover:text-[var(--color-on-dark)]"
+                    >
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </button>
+              </motion.article>
+            )
+          })}
         </div>
       </div>
     </section>

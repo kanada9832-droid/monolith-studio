@@ -2,12 +2,14 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NAV_LINKS } from '../data/monolithData'
+import { trackGoal } from '../services/analytics'
 
 interface HeaderProps {
+  brandName: string
   onContactClick: () => void
 }
 
-export function Header({ onContactClick }: HeaderProps) {
+export function Header({ brandName, onContactClick }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -35,6 +37,11 @@ export function Header({ onContactClick }: HeaderProps) {
 
   const isLightMode = scrolled || menuOpen
 
+  const handleCta = () => {
+    trackGoal('header_cta_click')
+    onContactClick()
+  }
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,color] duration-300 ${
@@ -47,9 +54,9 @@ export function Header({ onContactClick }: HeaderProps) {
         <a
           href="#top"
           className="font-display text-[1.5rem] font-medium tracking-[0.18em] leading-none transition-opacity duration-200 hover:opacity-75"
-          aria-label="MONOLITH, на главную"
+          aria-label={`${brandName}, на главную`}
         >
-          MONOLITH
+          {brandName}
         </a>
 
         <nav aria-label="Основная навигация" className="hidden items-center gap-10 md:flex">
@@ -69,11 +76,11 @@ export function Header({ onContactClick }: HeaderProps) {
         <div className="hidden items-center md:flex">
           <button
             type="button"
-            onClick={onContactClick}
+            onClick={handleCta}
             className={`type-sm inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 font-medium transition-[background-color,color,border-color] duration-200 ${
               isLightMode
                 ? 'bg-[var(--color-ink)] text-[var(--color-on-dark)] hover:bg-[var(--color-ink-hover)]'
-                : 'border border-[var(--color-on-dark)]/45 bg-[var(--color-ink)]/25 text-[var(--color-on-dark)] backdrop-blur-xs hover:bg-[var(--color-on-dark)] hover:text-[var(--color-ink)]'
+                : 'border border-[var(--color-on-dark)]/55 bg-[var(--color-ink)]/35 text-[var(--color-on-dark)] backdrop-blur-xs hover:bg-[var(--color-on-dark)] hover:text-[var(--color-ink)]'
             }`}
           >
             <span>Обсудить проект</span>
@@ -122,7 +129,7 @@ export function Header({ onContactClick }: HeaderProps) {
                 type="button"
                 onClick={() => {
                   setMenuOpen(false)
-                  onContactClick()
+                  handleCta()
                 }}
                 className="type-body mt-6 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--color-ink)] px-6 font-medium text-[var(--color-on-dark)] transition-colors duration-200 hover:bg-[var(--color-ink-hover)]"
               >

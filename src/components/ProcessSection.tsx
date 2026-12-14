@@ -1,9 +1,13 @@
 import { motion } from 'framer-motion'
-import { PROCESS_STEPS } from '../data/monolithData'
+import type { ProcessStep } from '../types/cms'
+
+interface ProcessSectionProps {
+  steps: ProcessStep[]
+}
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-export function ProcessSection() {
+export function ProcessSection({ steps }: ProcessSectionProps) {
   return (
     <section
       id="process"
@@ -27,9 +31,9 @@ export function ProcessSection() {
         </motion.div>
 
         <ol className="mt-12 border-t border-[var(--color-border)] sm:mt-16">
-          {PROCESS_STEPS.map((step, index) => (
+          {steps.map((step, index) => (
             <motion.li
-              key={step.number}
+              key={`${step.number}-${index}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}

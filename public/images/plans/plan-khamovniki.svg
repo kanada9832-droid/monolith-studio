@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Архитектурная планировка: Апартаменты в Хамовниках, 138 м²">
+  <rect width="1200" height="750" fill="#FAF9F6"/>
+  <rect x="44" y="44" width="1112" height="662" fill="none" stroke="#141413" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Interior zones -->
+  <rect x="160" y="120" width="440" height="270" fill="#F2F0E9"/>
+  <rect x="600" y="120" width="230" height="270" fill="#F5F4F0"/>
+  <rect x="830" y="120" width="210" height="270" fill="#EFECE3"/>
+  <rect x="160" y="390" width="320" height="200" fill="#F5F4F0"/>
+  <rect x="480" y="390" width="210" height="200" fill="#ECEAE3"/>
+  <rect x="690" y="390" width="350" height="200" fill="#F2F0E9"/>
+
+  <!-- Furniture & gallery wall -->
+  <g fill="none" stroke="#141413" stroke-opacity="0.38" stroke-width="1.2">
+    <!-- Gallery living salon -->
+    <line x1="185" y1="138" x2="555" y2="138" stroke-width="3" stroke-opacity="0.65"/>
+    <rect x="220" y="190" width="210" height="58"/>
+    <circle cx="325" cy="296" r="36" fill="#E6E3DA"/>
+    <rect x="462" y="212" width="54" height="54"/>
+    <rect x="462" y="286" width="54" height="54"/>
+
+    <!-- Dining zone -->
+    <rect x="652" y="204" width="124" height="124" rx="62"/>
+    <circle cx="652" cy="186" r="10"/><circle cx="776" cy="186" r="10"/>
+    <circle cx="652" cy="344" r="10"/><circle cx="776" cy="344" r="10"/>
+
+    <!-- Private Study -->
+    <rect x="862" y="148" width="148" height="28"/>
+    <rect x="874" y="236" width="124" height="52" fill="#E6E3DA"/>
+    <circle cx="936" cy="316" r="14"/>
+
+    <!-- Master Bedroom -->
+    <rect x="208" y="438" width="148" height="122"/>
+    <rect x="218" y="448" width="58" height="28"/><rect x="288" y="448" width="58" height="28"/>
+
+    <!-- Bathroom & wardrobe -->
+    <rect x="506" y="424" width="122" height="52" rx="26" fill="#E6E3DA"/>
+    <rect x="504" y="538" width="136" height="32"/>
+
+    <!-- Kitchen & entry foyer -->
+    <rect x="720" y="536" width="290" height="38" fill="#E6E3DA"/>
+    <rect x="760" y="436" width="180" height="44"/>
+  </g>
+
+  <!-- Structural outer walls -->
+  <g fill="none" stroke="#141413" stroke-width="6" stroke-linecap="square">
+    <line x1="160" y1="120" x2="1040" y2="120"/>
+    <line x1="160" y1="120" x2="160" y2="175"/>
+    <line x1="160" y1="355" x2="160" y2="590"/>
+    <line x1="160" y1="590" x2="1040" y2="590"/>
+    <line x1="1040" y1="120" x2="1040" y2="590"/>
+  </g>
+  <!-- Tall architectural windows on west facade -->
+  <g stroke="#141413" stroke-width="1.6">
+    <line x1="158" y1="175" x2="158" y2="355"/><line x1="162" y1="175" x2="162" y2="355"/>
+  </g>
+
+  <!-- Internal partitions -->
+  <g fill="none" stroke="#141413" stroke-width="2.5">
+    <line x1="830" y1="120" x2="830" y2="310"/>
+    <line x1="160" y1="390" x2="415" y2="390"/>
+    <line x1="480" y1="390" x2="625" y2="390"/>
+    <line x1="690" y1="390" x2="1040" y2="390"/>
+    <line x1="480" y1="390" x2="480" y2="590"/>
+    <line x1="690" y1="390" x2="690" y2="590"/>
+  </g>
+
+  <g font-family="Manrope, system-ui, sans-serif" fill="#141413">
+    <text x="190" y="172" font-size="14" font-weight="600">Галерейная гостиная</text>
+    <text x="190" y="190" font-size="12" fill="#575653">46 м²</text>
+
+    <text x="626" y="160" font-size="14" font-weight="600">Столовая</text>
+    <text x="626" y="178" font-size="12" fill="#575653">22 м²</text>
+
+    <text x="854" y="206" font-size="14" font-weight="600">Кабинет</text>
+    <text x="854" y="224" font-size="12" fill="#575653">18 м²</text>
+
+    <text x="190" y="422" font-size="14" font-weight="600">Спальня</text>
+    <text x="190" y="440" font-size="12" fill="#575653">23 м²</text>
+
+    <text x="504" y="416" font-size="14" font-weight="600">Ванная</text>
+    <text x="504" y="434" font-size="12" fill="#575653">11 м²</text>
+
+    <text x="716" y="422" font-size="14" font-weight="600">Кухня и прихожая</text>
+    <text x="716" y="440" font-size="12" fill="#575653">18 м²</text>
+  </g>
+
+  <line x1="80" y1="644" x2="1120" y2="644" stroke="#141413" stroke-opacity="0.16" stroke-width="1"/>
+  <g font-family="Manrope, system-ui, sans-serif" fill="#141413">
+    <text x="80" y="676" font-size="14" font-weight="600">АПАРТАМЕНТЫ В ХАМОВНИКАХ · ПЛАНИРОВОЧНОЕ РЕШЕНИЕ</text>
+    <text x="80" y="694" font-size="12" fill="#6E6D6A">Общая площадь: 138 м² · Высота потолков: 3,4 м · Масштаб 1:100</text>
+  </g>
+
+  <g stroke="#141413" stroke-width="1.2" font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#575653">
+    <line x1="860" y1="680" x2="1010" y2="680"/>
+    <line x1="860" y1="674" x2="860" y2="686"/><line x1="935" y1="676" x2="935" y2="684"/><line x1="1010" y1="674" x2="1010" y2="686"/>
+    <text x="856" y="668" stroke="none">0</text><text x="926" y="668" stroke="none">2.5 м</text><text x="1002" y="668" stroke="none">5 м</text>
+  </g>
+  <g transform="translate(1092, 676)" stroke="#141413" fill="none" stroke-width="1.2">
+    <circle cx="0" cy="0" r="16" stroke-opacity="0.35"/>
+    <polygon points="0,-12 4,4 0,0 -4,4" fill="#141413"/>
+    <text x="-4" y="-20" font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#141413" stroke="none">С</text>
+  </g>
+</svg>

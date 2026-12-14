@@ -1,15 +1,13 @@
 import { motion, useSpring } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   calculateEstimate,
   formatDuration,
   formatRub,
-  OBJECT_TYPES,
-  SERVICE_PACKAGES,
-  type ObjectTypeId,
-  type PackageId,
 } from '../data/monolithData'
+import { trackGoal } from '../services/analytics'
+import type { ObjectTypeId, PackageId, SiteContent } from '../types/cms'
 
 export interface CalculatorSelection {
   area: number
@@ -20,12 +18,11 @@ export interface CalculatorSelection {
 }
 
 interface CalculatorSectionProps {
+  config: SiteContent['calculator']
   onRequestExactQuote: (selection: CalculatorSelection) => void
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const
-const MIN_AREA = 50
-const MAX_AREA = 500
 
 function AnimatedRub({ value }: { value: number }) {
   const spring = useSpring(value, { stiffness: 220, damping: 28, mass: 0.5 })
@@ -50,19 +47,46 @@ function AnimatedRub({ value }: { value: number }) {
 }
 
 export function CalculatorSection({
+  config,
   onRequestExactQuote,
 }: CalculatorSectionProps) {
-  const [area, setArea] = useState<number>(160)
+  const [area, setArea] = useState<number>(config.defaultArea)
   const [objectType, setObjectType] = useState<ObjectTypeId>('apartment')
   const [servicePackage, setServicePackage] = useState<PackageId>('full')
+  const trackedInteractRef = useRef(false)
 
-  const estimate = calculateEstimate(area, objectType, servicePackage)
+  const clampedArea = Math.min(config.maxArea, Math.max(config.minArea, area))
+
+  const estimate = calculateEstimate(
+    clampedArea,
+    objectType,
+    servicePackage,
+    config.objectTypes,
+    config.packages
+  )
   const durationLabel = formatDuration(estimate.minWeeks, estimate.maxWeeks)
-  const sliderPercent = ((area - MIN_AREA) / (MAX_AREA - MIN_AREA)) * 100
+  const sliderPercent =
+    config.maxArea > config.minArea
+      ? ((clampedArea - config.minArea) / (config.maxArea - config.minArea)) * 100
+      : 0
+  const midArea = Math.round((config.minArea + config.maxArea) / 2)
+
+  const markInteracted = () => {
+    if (!trackedInteractRef.current) {
+      trackedInteractRef.current = true
+      trackGoal('calculator_interact')
+    }
+  }
 
   const handleRequestQuote = () => {
+    trackGoal('calculator_quote_click', {
+      area: clampedArea,
+      object_type: objectType,
+      package: servicePackage,
+      estimated_cost: estimate.totalCost,
+    })
     onRequestExactQuote({
-      area,
+      area: clampedArea,
       objectTypeLabel: estimate.typeLabel,
       packageLabel: estimate.packageLabel,
       estimatedCost: estimate.totalCost,
@@ -114,7 +138,7 @@ export function CalculatorSection({
                   htmlFor="area-range"
                   className="type-section tabular-nums text-[var(--color-ink)]"
                 >
-                  {area} м²
+                  {clampedArea} м²
                 </output>
               </div>
 
@@ -131,20 +155,23 @@ export function CalculatorSection({
                 <input
                   id="area-range"
                   type="range"
-                  min={MIN_AREA}
-                  max={MAX_AREA}
-                  step={5}
-                  value={area}
-                  onChange={(event) => setArea(Number(event.target.value))}
-                  aria-valuetext={`${area} квадратных метров`}
+                  min={config.minArea}
+                  max={config.maxArea}
+                  step={config.step}
+                  value={clampedArea}
+                  onChange={(event) => {
+                    markInteracted()
+                    setArea(Number(event.target.value))
+                  }}
+                  aria-valuetext={`${clampedArea} квадратных метров`}
                   className="monolith-range relative z-10"
                 />
               </div>
 
               <div className="type-sm mt-1 flex justify-between tabular-nums text-[var(--color-muted)]">
-                <span>50 м²</span>
-                <span>250 м²</span>
-                <span>500 м²</span>
+                <span>{config.minArea} м²</span>
+                <span>{midArea} м²</span>
+                <span>{config.maxArea} м²</span>
               </div>
             </div>
 
@@ -159,7 +186,7 @@ export function CalculatorSection({
                   aria-label="Тип объекта"
                   className="mt-4 grid grid-cols-1 border border-[var(--color-border-strong)] sm:grid-cols-3"
                 >
-                  {OBJECT_TYPES.map((item, idx) => {
+                  {config.objectTypes.map((item, idx) => {
                     const selected = objectType === item.id
                     return (
                       <label
@@ -179,7 +206,10 @@ export function CalculatorSection({
                           name="object-type"
                           value={item.id}
                           checked={selected}
-                          onChange={() => setObjectType(item.id)}
+                          onChange={() => {
+                            markInteracted()
+                            setObjectType(item.id)
+                          }}
                           className="sr-only"
                         />
                         <span>{item.label}</span>
@@ -201,7 +231,7 @@ export function CalculatorSection({
                   aria-label="Пакет услуг"
                   className="mt-4 border-t border-[var(--color-border)]"
                 >
-                  {SERVICE_PACKAGES.map((pkg) => {
+                  {config.packages.map((pkg) => {
                     const selected = servicePackage === pkg.id
                     return (
                       <label
@@ -217,7 +247,10 @@ export function CalculatorSection({
                           name="service-package"
                           value={pkg.id}
                           checked={selected}
-                          onChange={() => setServicePackage(pkg.id)}
+                          onChange={() => {
+                            markInteracted()
+                            setServicePackage(pkg.id)
+                          }}
                           className="sr-only"
                         />
                         <span
@@ -295,7 +328,7 @@ export function CalculatorSection({
                       Параметры
                     </dt>
                     <dd className="type-sm text-right font-medium tabular-nums text-[var(--color-ink)]">
-                      {estimate.typeLabel} · {area} м²
+                      {estimate.typeLabel} · {clampedArea} м²
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-4 border-b border-[var(--color-border)] py-4">
@@ -309,7 +342,7 @@ export function CalculatorSection({
                 </dl>
 
                 <p className="type-sm mt-6 text-[var(--color-muted-surface)]">
-                  Расчет носит предварительный характер. Точную смету и график фиксируем после изучения планировки и технического брифа.
+                  {config.disclaimer}
                 </p>
               </div>
 

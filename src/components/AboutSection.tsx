@@ -1,9 +1,14 @@
 import { motion } from 'framer-motion'
-import { STUDIO_STATS } from '../data/monolithData'
+import type { SiteContent } from '../types/cms'
+
+interface AboutSectionProps {
+  brand: SiteContent['brand']
+  stats: SiteContent['stats']
+}
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-export function AboutSection() {
+export function AboutSection({ brand, stats }: AboutSectionProps) {
   return (
     <section
       id="studio"
@@ -20,24 +25,23 @@ export function AboutSection() {
             className="lg:col-span-5"
           >
             <h2 id="studio-heading" className="type-section text-[var(--color-ink)]">
-              Пространство, в котором остается только главное
+              {brand.aboutTitle}
             </h2>
 
             <div className="mt-7 space-y-5 max-w-[48ch]">
-              <p className="type-body text-[var(--color-muted)]">
-                MONOLITH работает на стыке архитектуры и интерьерного дизайна. Мы отказываемся от сиюминутного декора в пользу честных материалов, выверенной геометрии и естественного сценария света.
-              </p>
-              <p className="type-body text-[var(--color-muted)]">
-                Каждый проект начинается с понимания ритма жизни владельцев. В результате возникает спокойная, тактильная среда, которая с годами становится только выразительнее.
-              </p>
+              {brand.aboutParagraphs.map((paragraph, index) => (
+                <p key={index} className="type-body text-[var(--color-muted)]">
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </motion.div>
 
           <div className="lg:col-span-6 lg:col-start-7">
             <div className="border-t border-[var(--color-border)]">
-              {STUDIO_STATS.map((stat, index) => (
+              {stats.map((stat, index) => (
                 <motion.div
-                  key={stat.label}
+                  key={`${stat.label}-${index}`}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
