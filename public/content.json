@@ -301,12 +301,13 @@
     }
   },
   "legal": {
-    "entityName": "ООО «МОНОЛИТ АРХИТЕКТУРА»",
-    "inn": "7704123456",
-    "ogrn": "1187746001234",
-    "legalAddress": "119034, г. Москва, Пречистенская наб., д. 17, пом. 4",
+    "entityName": "MONOLITH",
+    "inn": "",
+    "ogrn": "",
+    "legalAddress": "",
     "privacyEmail": "privacy@monolith-arch.ru",
-    "policyUpdatedDate": "14 декабря 2026 г."
+    "policyUpdatedDate": "14 декабря 2026 г.",
+    "showcaseNotice": "Демо-проект / концепт сайта для архитектурной студии"
   },
   "integrations": {
     "telegramBotToken": "",

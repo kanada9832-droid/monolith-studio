@@ -43,7 +43,7 @@ export function Hero({ brand, onDiscussClick }: HeroProps) {
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(20,20,19,0.44)_0%,rgba(20,20,19,0.06)_24%,rgba(20,20,19,0.10)_46%,rgba(20,20,19,0.58)_74%,rgba(20,20,19,0.88)_100%)]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 pt-32 sm:px-8 sm:pb-20 lg:px-14 lg:pb-24">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-36 pt-32 sm:px-8 sm:pb-28 lg:px-14 lg:pb-32">
         {/* Render at full opacity: 1 from frame 0 to prevent pale fade-in flash on initial load */}
         <div className="w-full">
           <motion.h1

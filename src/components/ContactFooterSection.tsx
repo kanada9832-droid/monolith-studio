@@ -585,7 +585,9 @@ export function ContactFooterSection({
 
           <div className="flex flex-col items-start justify-between gap-4 border-t border-[var(--color-border)] pt-6 lg:flex-row lg:items-center">
             <p className="type-sm tabular-nums text-[var(--color-muted)]">
-              {legal.entityName} · ИНН {legal.inn} · ОГРН {legal.ogrn} · {legal.legalAddress}
+              {legal.inn.trim() && legal.ogrn.trim()
+                ? `${legal.entityName} · ИНН ${legal.inn} · ОГРН ${legal.ogrn}${legal.legalAddress.trim() ? ` · ${legal.legalAddress}` : ''}`
+                : `${legal.showcaseNotice || 'Демо-проект / концепт сайта для архитектурной студии'} · Реквизиты юрлица и интеграции настраиваются в Панели управления`}
             </p>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

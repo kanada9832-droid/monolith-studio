@@ -1,7 +1,8 @@
 import { DEFAULT_SITE_CONTENT } from '../data/monolithData'
 import { resolveAssetUrl, type SiteContent } from '../types/cms'
 
-const DRAFT_STORAGE_KEY = 'monolith_cms_draft_v1'
+const DRAFT_STORAGE_KEY = 'monolith_cms_draft_v2'
+const LEGACY_DRAFT_KEY = 'monolith_cms_draft_v1'
 
 function deepMergeContent(base: SiteContent, incoming: Partial<SiteContent>): SiteContent {
   return {
@@ -34,6 +35,7 @@ function deepMergeContent(base: SiteContent, incoming: Partial<SiteContent>): Si
 
 export function loadDraftContent(): SiteContent | null {
   try {
+    localStorage.removeItem(LEGACY_DRAFT_KEY)
     const raw = localStorage.getItem(DRAFT_STORAGE_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw) as Partial<SiteContent>

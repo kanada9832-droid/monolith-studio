@@ -59,7 +59,10 @@ function App() {
     let active = true
     if (!hasDraftContent()) {
       fetchPublishedContent().then((published) => {
-        if (active) setContent(published)
+        if (!active) return
+        setContent((current) =>
+          JSON.stringify(current) === JSON.stringify(published) ? current : published
+        )
       })
     }
     return () => {

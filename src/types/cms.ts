@@ -86,6 +86,7 @@ export interface LegalInfo {
   legalAddress: string
   privacyEmail: string
   policyUpdatedDate: string
+  showcaseNotice?: string
 }
 
 export interface SiteIntegrations {

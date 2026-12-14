@@ -1111,6 +1111,7 @@ export function StudioAdminModal({
                             ИНН
                             <input
                               type="text"
+                              placeholder="Укажите реальный ИНН юрлица / ИП"
                               value={content.legal.inn}
                               onChange={(e) =>
                                 onUpdateContent({
@@ -1125,6 +1126,7 @@ export function StudioAdminModal({
                             ОГРН / ОГРНИП
                             <input
                               type="text"
+                              placeholder="Укажите реальный ОГРН / ОГРНИП"
                               value={content.legal.ogrn}
                               onChange={(e) =>
                                 onUpdateContent({
@@ -1139,6 +1141,7 @@ export function StudioAdminModal({
                             Юридический адрес
                             <input
                               type="text"
+                              placeholder="119034, г. Москва, ..."
                               value={content.legal.legalAddress}
                               onChange={(e) =>
                                 onUpdateContent({
@@ -1146,6 +1149,23 @@ export function StudioAdminModal({
                                   legal: {
                                     ...content.legal,
                                     legalAddress: e.target.value,
+                                  },
+                                })
+                              }
+                              className={inputClass}
+                            />
+                          </label>
+                          <label className="type-sm block font-medium sm:col-span-2">
+                            Подпись в футере, пока ИНН/ОГРН не заполнены
+                            <input
+                              type="text"
+                              value={content.legal.showcaseNotice ?? ''}
+                              onChange={(e) =>
+                                onUpdateContent({
+                                  ...content,
+                                  legal: {
+                                    ...content.legal,
+                                    showcaseNotice: e.target.value,
                                   },
                                 })
                               }
